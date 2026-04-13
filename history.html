@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Patient History</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="header">
+    🏥 Patient History Dashboard
+</div>
+
+<div class="container">
+
+    <h2>📋 Past Records</h2>
+
+    {% if history %}
+        <table border="1" width="100%" cellpadding="10">
+            <tr>
+                <th>Time</th>
+                <th>Symptoms</th>
+                <th>Disease</th>
+            </tr>
+
+            {% for item in history %}
+            <tr>
+                <td>{{ item.time }}</td>
+                <td>{{ item.symptom }}</td>
+                <td>{{ item.disease }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No records found.</p>
+    {% endif %}
+
+    <br>
+    <a href="/">⬅ Back to Home</a>
+
+</div>
+
+</body>
+</html>
