@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HealthCare AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="header">
+    🏥 HealthCare AI - Symptom Checker
+</div>
+
+<div class="container">
+
+    <h2>Check Your Symptoms</h2>
+
+    <form method="POST">
+        <input type="text" name="symptom" placeholder="Enter symptoms (e.g., fever, cough)" required>
+        <button type="submit">Analyze Symptoms</button>
+    </form>
+
+    <button onclick="getLocation()">📍 Find Nearby Doctors</button>
+    <a href="/history">
+    <button>📊 View Patient History</button>
+</a>
+     <a href="/logout">
+    <button>🚪 Logout</button>
+</a>
+
+    {% if disease %}
+    <div class="result">
+        <h3>🧾 Possible Condition: {{ disease }}</h3>
+
+        <h4>🛡️ Recommended Precautions:</h4>
+        <ul>
+            {% for item in precautions %}
+                <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+</div>
+
+<div class="footer">
+    ⚠️ This is an AI-based assistant. Please consult a doctor for medical advice.
+</div>
+
+<script>
+function getLocation() {
+    navigator.geolocation.getCurrentPosition(function(position) {
+        let lat = position.coords.latitude;
+        let lon = position.coords.longitude;
+
+        window.open(`https://www.google.com/maps/search/doctor/@${lat},${lon},15z`);
+    });
+}
+</script>
+
+</body>
+</html>
